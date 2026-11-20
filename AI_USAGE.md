@@ -8,8 +8,8 @@ NLP 自然語言處理 115-S1 · 整學期使用同一份檔案，**每週新增
 
 | 工具 (例：ChatGPT、Gemini、Claude、Copilot) | 版本 / 方案 (例：免費版) | 用在哪幾週 |
 |---|---|---|
-| Antigravity (Gemini 3.8 Flash / Claude 3.5 Sonnet) | 代理人模式 (Pro/Flash) | Week 02, Week 04, Week 08, Week 09 |
-| GitHub Copilot | 個人版 | Week 04, Week 08, Week 09 |
+| Antigravity (Gemini 3.8 Flash / Claude 3.5 Sonnet) | 代理人模式 (Pro/Flash) | Week 02, Week 04, Week 08, Week 09, Week 10 |
+| GitHub Copilot | 個人版 | Week 04, Week 08, Week 09, Week 10 |
 
 ---
 
@@ -73,3 +73,28 @@ NLP 自然語言處理 115-S1 · 整學期使用同一份檔案，**每週新增
 
 - AI 對儀表板的解讀與我的查證，請見 [`DATA_REPORT.md`](DATA_REPORT.md) 第 3.2–3.3 節。
 - 一句話：查證後，我發現 AI 的解讀整體準確，特別是在 TAR 錨定率與長度集中度的分析上吻合程式邏輯，但對於細微的 OCR 誤判標題（如 criticism.）仍需人類回頭檢視真實檔案查證。
+
+---
+
+## Week 10：從計數到向量（關鍵字檢索 vs 語意檢索）
+
+### 任務 1-B & 2-A & 2-B：檢索演算法實作 (TODO 1 ~ 5)
+
+1. **今天哪些地方問了 AI**：
+   - 詢問 BM25 演算法中 `bm25.get_scores(...)` 的輸入格式是否需要先經由 `tokenize()` 去除標點符號與斷詞。
+   - 詢問以 NumPy 實作餘弦相似度 `cosine(a, b)` 的最簡一行向量化寫法（`np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))`）。
+   - 詢問 Dense 語意檢索中，`model.encode` 取得 query 向量與 `chunk_emb` 矩陣乘法運算的維度對齊與正規化設定。
+
+2. **AI 的回答哪裡正確或錯誤**：
+   - **正確部分**：AI 正確指出 `BM25Okapi` 在初始化時接收的是斷好詞的清單 `[tokenize(t) for t in texts]`，因此查詢字串 query 必須同樣使用 `tokenize(query)` 處理，否則字串被當成字元迭代會導致分數嚴重失真；在 Dense 檢索中，AI 正確提示由於預先計算的 chunk 向量已開啟 `normalize_embeddings=True`，問題向量亦必須進行正規化，兩者直接進行矩陣內積 `chunk_emb @ q` 即等價於 Cosine 相似度。
+   - **錯誤 / 需修正部分**：AI 在示範排序時原本寫了 `np.argsort(scores)[::-1][:k]`，雖然結果正確，但改寫為 `np.argsort(-scores)[:k]` 更精簡且效能更佳；在處理 `search_dense` 時，AI 一開始回傳了二維陣列而未加上 `[0]` 取出第 0 個向量，導致矩陣維度不匹配。
+
+3. **我如何查證**：
+   - **單元測試檢查**：執行 Cell 32（`assert len(_res) == 3` 及分數遞減排序）、Cell 44（`cosine` 方向相同為 1、互相垂直為 0）、Cell 56（`search_dense` 3 筆結果與排序），全數通過斷言。
+   - **真實條文比對**：針對 10 個測試問題（Q01–Q10），人工逐一審視 top-3 的 chunk 內容與校規原始條文，核實是否真正包含答案（如停修要點第二條、借書期限第七條、懲處規定第十條等）。
+
+### 任務 3-C：自訂問題與反思
+
+- **關鍵字優勢題**：「學生申請停修課程之表單代號為何？」—— AI 建議使用包含專有名詞與代碼的提問，實測 TF-IDF 與 BM25 均精確命中第一名（表單 A031060104）。
+- **語意優勢題**：「阿公過世要請假幾天？」—— AI 建議口語化提問，實測關鍵字檢索完全偏離至婚假或目錄，而 Dense 檢索則成功理解語意，精準命中喪假 8 天之條文。
+- **本週心得**：關鍵字檢索（TF-IDF / BM25）擅長精確術語、條號與代碼，但對口語化表達毫無抵抗力；語意檢索擅長同義詞與生活化語句，但在長條文下特徵易被稀釋。兩者互補，未來建構 MCUT 校規問答系統時採用混合檢索（Hybrid Search）為最佳解法。

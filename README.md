@@ -37,3 +37,19 @@
 - [x] **觀測儀表板與報告**：
   - [x] 成功繪製 4 拼圖資料觀測儀表板 (4-Panel Dashboard)。
   - [x] 成功將核心評估指標匯出為根目錄下的 `metrics.json`。
+
+### Week 10: 從計數到向量：關鍵字檢索 vs 語意檢索 (Keyword vs Dense Retrieval)
+- [x] **環境設定與相依性更新**：
+  - 更新 `requirements.txt`（新增 `jieba`, `rank_bm25`, `scikit-learn`, `sentence-transformers`）
+  - 更新 `.gitignore`（設定忽略 `models/` 與 `data/embeddings/` 大型權重與向量檔案）
+  - 執行 `notebooks/10_setup.ipynb`，完成 `BAAI/bge-small-zh-v1.5` 模型載入與 345 個 chunks 向量編碼。
+- [x] **關鍵字檢索與語意檢索實作**：
+  - 任務 1-A & 1-B：jieba 中文斷詞、TF-IDF 稀疏矩陣檢索、BM25 Okapi 檢索（完成 TODO 1 & 2）。
+  - 任務 2-A & 2-B：實作 Cosine 相似度函式（TODO 3）與 Sentence-Transformers Dense 語意檢索（TODO 4 & 5）。
+- [x] **檢索效果評估與反思**：
+  - 任務 3-A & 3-B：針對 10 個標準校規問題進行檢索比對，完成人工評估 `hit@3` 指標（TODO 6）。
+  - 任務 3-C：自訂 2 個情境問題（關鍵字優勢題 vs 語意優勢題）並給予原理分析（TODO 7）。
+  - 完成 3 題檢索反思問答，探討口語化查詢、chunk 切割影響及混合檢索（Hybrid Search）之實務價值。
+- [x] **產出物匯出與紀錄**：
+  - 匯出根目錄下的 `week10_retrieval_comparison.json` 評估報告。
+  - 完成 `AI_USAGE.md` Week 10 AI 工具使用與查證記錄。

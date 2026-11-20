@@ -19,3 +19,9 @@ numpy
 docling
 matplotlib
 
+# Week 10: 檢索與語意向量套件
+jieba
+rank_bm25
+scikit-learn
+sentence-transformers
+
