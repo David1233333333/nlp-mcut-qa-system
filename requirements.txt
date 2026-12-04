@@ -25,3 +25,8 @@ rank_bm25
 scikit-learn
 sentence-transformers
 
+# Week 13: LLM API 套件
+openai
+python-dotenv
+
+

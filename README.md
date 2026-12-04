@@ -67,3 +67,9 @@
   | D 依條文+標題 | 0.71 | 0.88 |
 - [x] **自己出題**：2 題，看 A、B、D 的排名
 - [ ] (選做) 改一個設定再比較一次
+
+### Week 13: API Key Setup Check（停課週作業）
+- [x] **環境與相依套件**：安裝 `openai` 與 `python-dotenv` 並更新 `requirements.txt`。
+- [x] **金鑰與版控防護**：於本機建立 `.env` 存放 `GROQ_API_KEY`，確認 `.gitignore` 已忽略 `.env` 且未遭 Git 追蹤。
+- [x] **LLM 連線與幻覺驗證**：執行 `notebooks/13_api_check.ipynb`，通過 Groq (`openai/gpt-oss-120b`) 連線測試，驗證無檢索條文時模型可能產生校規幻覺。
+- [x] **產出物與紀錄**：匯出 `week13_api_check.json`，並更新 `AI_USAGE.md` Week 13 段落。

@@ -8,7 +8,7 @@ NLP 自然語言處理 115-S1 · 整學期使用同一份檔案，**每週新增
 
 | 工具 (例：ChatGPT、Gemini、Claude、Copilot) | 版本 / 方案 (例：免費版) | 用在哪幾週 |
 |---|---|---|
-| Antigravity (Gemini 3.8 Flash / Claude 3.5 Sonnet) | 代理人模式 (Pro/Flash) | Week 02, Week 04, Week 08, Week 09, Week 10, Week 12 |
+| Antigravity (Gemini 3.8 Flash / Claude 3.5 Sonnet) | 代理人模式 (Pro/Flash) | Week 02, Week 04, Week 08, Week 09, Week 10, Week 12, Week 13 |
 | GitHub Copilot | 個人版 | Week 04, Week 08, Week 09, Week 10, Week 12 |
 
 ---
@@ -124,3 +124,21 @@ NLP 自然語言處理 115-S1 · 整學期使用同一份檔案，**每週新增
   - 口語題：「家裡長輩過世學校可以請幾天喪假？」—— 答案片段：「直系親屬(含養父母、繼父母)喪故，給假 8 日為限」。實測 D 與 B 均在前 2 名命中條文。
 - **本週心得**：
   重新切塊徹底解決了第 8 週超長 chunk（最長 14,350 字）導致 Transformer 512 token 截斷遺失條文的問題。策略 D 透過加上法規與章節上下文標題，在 24 題評估中不僅達到最高召回率（hit@5 = 0.88），且前 5 名總字數大幅壓縮至 1,832 字（相比策略 A 的 20,024 字），保證未來送入語言模型時不會超出 Rate Limit，達成「找得到又送得出去」的 RAG 黃金標準。
+
+---
+
+## Week 13：API key 設定與檢查（停課週作業）
+
+### 環境建置、資安防護與無檢索幻覺驗證
+
+1. **今天哪些地方問了 AI**：
+   - 詢問如何使用 `openai` Python SDK 透過 Groq 相容端點（`https://api.groq.com/openai/v1`）進行對話請求，以及如何設定 `.env` 與 `.gitignore` 確保 API key 不外洩。
+   - 討論在沒有提供檢索條文（No-Context）的情況下，語言模型回答本校規章會出現什麼現象，以及如何從實測結果分析第 14 週 RAG 檢索必要性。
+
+2. **AI 的回答哪裡正確或錯誤**：
+   - **正確部分**：AI 正確協助檢查 `.gitignore` 已包含 `.env`，並提醒絕對不可將 API key 寫進 Notebook、`AI_USAGE.md` 或推上公開 GitHub Repo；同時正確執行 `openai` 與 `python-dotenv` 安裝及環境變數載入驗證。
+   - **需留意部分**：AI 特別提醒 API key 亦不可貼到 AI 對話紀錄中；若曾於對話中提供過金鑰，建議於完成測試後至 Groq Console 輪替（刪除舊 key 並重新建立一把僅存於本機 `.env`），確保帳號額度與資安完全無虞。
+
+3. **我如何查證**：
+   - **Git 安全檢查**：執行 Cell 3 與 `git status`，確認 `git check-ignore -q .env` 回傳忽略、`git ls-files .env` 為空，且工作目錄待提交清單完全不含 `.env`。
+   - **API 連線與校規幻覺查證**：執行 Cell 5 成功獲得 Groq 模型（`openai/gpt-oss-120b`）回應；執行 Cell 7 實測無條文情境，觀察到「停修科目以幾科為限」雖答對 2 科，但「心理健康假每學期最多幾天」校規實為 **7 天**，模型卻自信編造「根據教育部規定最高可請 30 天」，證實模型未經檢索極易產生幻覺，第 14 週必須先檢索真實條文再交由模型回答。
