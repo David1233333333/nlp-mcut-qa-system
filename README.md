@@ -73,3 +73,11 @@
 - [x] **金鑰與版控防護**：於本機建立 `.env` 存放 `GROQ_API_KEY`，確認 `.gitignore` 已忽略 `.env` 且未遭 Git 追蹤。
 - [x] **LLM 連線與幻覺驗證**：執行 `notebooks/13_api_check.ipynb`，通過 Groq (`openai/gpt-oss-120b`) 連線測試，驗證無檢索條文時模型可能產生校規幻覺。
 - [x] **產出物與紀錄**：匯出 `week13_api_check.json`，並更新 `AI_USAGE.md` Week 13 段落。
+
+### Week 14: RAG Pipeline
+- [x] **檢索 R**：`retrieve`，用第 12 週的索引（策略 D）取前 5 名
+- [x] **組合提示 A**：`build_prompt`，只送中文 `embed_text`
+- [x] **生成 G**：Groq `openai/gpt-oss-120b`，引用條號、找不到就說找不到
+- [x] **11 題測試**：答對 5 / 8，校規沒有時說找不到 3 / 3
+- [x] **自己出 3 題並親自查證**
+- [ ] （自學，12/27 前）Streamlit 網頁介面 `app/app.py`
