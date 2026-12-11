@@ -80,4 +80,9 @@
 - [x] **生成 G**：Groq `openai/gpt-oss-120b`，引用條號、找不到就說找不到
 - [x] **11 題測試**：答對 5 / 8，校規沒有時說找不到 3 / 3
 - [x] **自己出 3 題並親自查證**
-- [ ] （自學，12/27 前）Streamlit 網頁介面 `app/app.py`
+- [x] （自學，12/27 前）Streamlit 網頁介面 `app/app.py`（已客製化開發者資訊、`top_k` 滑桿、3 個範例問題快速按鈕、多輪聊天紀錄與來源條文展開，並儲存 `app/screenshot.png`）
+  - **執行方式**（於專案根目錄啟動 `.venv`）：
+    ```bash
+    pip install -r requirements.txt
+    streamlit run app/app.py
+    ```
