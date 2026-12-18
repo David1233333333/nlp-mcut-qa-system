@@ -86,3 +86,8 @@
     pip install -r requirements.txt
     streamlit run app/app.py
     ```
+
+### Week 15: Final Technical Challenge Report（期末技術挑戰報告）
+- [x] **抽題與驗證**：執行 `notebooks/15_final_questions.ipynb`（`SEED: MAPLE699`、驗證碼 `fdd0f1f9`），產出 `week15_final_questions.json`。
+- [x] **報告撰寫與實測查證**：完成 `FINAL_REPORT.md`（切塊評估、2 題指定問題與 `find()` 原文查證、第 3 節重複／單變因小實驗、第 4 節提示詞注入測試）。
+- [x] **AI 協作紀錄**：更新 `AI_USAGE.md` Week 15 段落。
